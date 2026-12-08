@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💗</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg,#ffe0ed,#fff5fa,#fbd0e5);
+    font-family: "Times New Roman", serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #a83e70;
+}
+
+.container {
+    width: 100%;
+    max-width: 430px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: #bd6c91;
+    margin-bottom: 20px;
+}
+
+.machine {
+    background: #fffafd;
+    border: 5px solid #f3a9c8;
+    border-radius: 28px;
+    padding: 20px;
+    box-shadow: 0 12px 35px #dc8eaf55;
+}
+
+.screen {
+    background: #ffe7f1;
+    border: 3px solid #f3b2ce;
+    border-radius: 15px;
+    padding: 13px;
+    margin-bottom: 17px;
+    font-size: 17px;
+    min-height: 55px;
+}
+
+.gifts {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 12px;
+}
+
+.gift {
+    border: 2px solid #f5bfd5;
+    border-radius: 16px;
+    padding: 13px 5px;
+    background: white;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.gift:hover {
+    transform: translateY(-4px);
+    background: #fff0f6;
+}
+
+.gift.selected {
+    background: #ffd7e8;
+    border: 3px solid #e66b9e;
+    transform: scale(1.04);
+}
+
+.emoji {
+    font-size: 37px;
+}
+
+.gift-name {
+    font-weight: bold;
+    margin-top: 6px;
+}
+
+button {
+    border: none;
+    background: linear-gradient(135deg,#ed76a7,#d94c89);
+    color: white;
+    border-radius: 30px;
+    padding: 14px 25px;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 18px;
+    width: 100%;
+    box-shadow: 0 5px 12px #e98eb4;
+}
+
+button:hover {
+    transform: scale(1.03);
+}
+
+#result {
+    display: none;
+    background: white;
+    border: 2px dashed #ec91b6;
+    padding: 20px;
+    border-radius: 20px;
+    margin-top: 18px;
+    animation: appear .5s;
+}
+
+.big {
+    font-size: 65px;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 25px;
+    animation: fly 3s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes fly {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes appear {
+    from {opacity: 0; transform: scale(.7);}
+    to {opacity: 1; transform: scale(1);}
+}
+
+.footer {
+    margin-top: 17px;
+    font-size: 14px;
+    color: #b56b8b;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>💗  💗</h1>
+<div class="subtitle">
+Cái này dành cho Nguyễn Ngọc Khánh 
+</div>
+
+<div class="machine">
+
+    <div class="screen" id="screen">
+        ✨ Babi chọn 1 trong 6 món quà đi!
+    </div>
+
+    <div class="gifts">
+
+        <div class="gift" onclick="choose(0)">
+            <div class="emoji"></div>
+            <div class="gift-name">Chọn cái này hả</div>
+        </div>
+
+        <div class="gift" onclick="choose(1)">
+            <div class="emoji"></div>
+            <div class="gift-name">Hay là cái này</div>
+        </div>
+
+        <div class="gift" onclick="choose(2)">
+            <div class="emoji"></div>
+            <div class="gift-name">cái này đi</div>
+        </div>
+
+        <div class="gift" onclick="choose(3)">
+            <div class="emoji"></div>
+            <div class="gift-name">Đổi nguyện vọng liên tục vậy </div>
+        </div>
+
+        <div class="gift" onclick="choose(4)">
+            <div class="emoji"></div>
+            <div class="gift-name">Chốt cái này hả </div>
+        </div>
+
+        <div class="gift" onclick="choose(5)">
+            <div class="emoji"></div>
+            <div class="gift-name">Suỵtttt</div>
+        </div>
+
+    </div>
+
+    <button onclick="getGift()">
+        🎀 NHẬN QUÀ 🎀
+    </button>
+
+    <div id="result">
+        <div class="big" id="giftEmoji"></div>
+        <h2 id="giftTitle"></h2>
+        <p id="giftMessage"></p>
+        <button onclick="closeGift()">Haizzz cái này k ưng</button>
+    </div>
+
+</div>
+
+<div class="footer">
+    Made with love ♡
+</div>
+
+</div>
+
+<script>
+
+const gifts = [
+    {
+        emoji:"",
+        name:"K ưng lắm",
+        message:"Tadaaaaaa 1 buổi ăn tối cùng tôi!"
+    },
+    {
+        emoji:"",
+        name:"K ưng lắm",
+        message:"1 bó hoa lung linh lấp lánh lồng lộn!"
+    },
+    {
+        emoji:"",
+        name:"K ưng lắm",
+        message:"1 tuần 7 ngày cho gặp ngoài ngõ."
+    },
+    {
+        emoji:"",
+        name:"k ưng lắm",
+        message:"1 hộp socola or 1 bó hoa vào giáng sinh."
+    },
+    {
+        emoji:"",
+        name:"K ưng lắm",
+        message:"1 cái thơm má ."
+    },
+    {
+        emoji:"",
+        name:"K ưng lắm",
+        message:"Chu Thị Vân Anh ."
+    }
+];
+
+let selected = -1;
+
+function choose(index) {
+    selected = index;
+
+    document.querySelectorAll(".gift").forEach((item,i)=>{
+        item.classList.toggle("selected",i===index);
+    });
+
+    document.getElementById("screen").innerText =
+        "Bạn đã chọn: " + gifts[index].name + " ";
+
+    document.getElementById("result").style.display="none";
+}
+
+function getGift() {
+
+    if(selected === -1) {
+        document.getElementById("screen").innerText =
+            "Bạn hãy chọn một món quà trước nhé! 🎀";
+        return;
+    }
+
+    const gift = gifts[selected];
+
+    document.getElementById("giftEmoji").innerText = gift.emoji;
+    document.getElementById("giftTitle").innerText = gift.name;
+    document.getElementById("giftMessage").innerText = gift.message;
+
+    document.getElementById("result").style.display="block";
+
+    for(let i=0;i<18;i++){
+        createHeart();
+    }
+
+    document.getElementById("screen").innerText =
+        "🎉 Quà của bạn đã được mở!";
+}
+
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.className="heart";
+    heart.innerText=["💗","💕","💖","🌸"][Math.floor(Math.random()*4)];
+    heart.style.left=Math.random()*100+"vw";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),3000);
+}
+
+function closeGift(){
+    document.getElementById("result").style.display="none";
+}
+
+</script>
+
+</body>
+</html>
